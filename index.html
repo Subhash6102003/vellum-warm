@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vellum — Research, Connect &amp; Cite in One Calm Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle interactive 24px lattice highlight -->
+  <div id="lattice-highlight" class="lattice-cell" aria-hidden="true"></div>
+
+  <!-- Blueprint side framing rails (matches editorial drafting aesthetic) -->
+  <div class="draft-rails" aria-hidden="true"></div>
+
+  <!-- Fixed Header -->
+  <header class="site-header">
+    <nav class="nav-inner" aria-label="Primary navigation">
+      <a href="#hero" class="brand-link" aria-label="Vellum home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="24" height="24">
+            <rect x="3" y="4" width="26" height="5" fill="var(--c-ink)" />
+            <polygon points="4,12 22,12 28,16 22,20 4,20" fill="var(--c-olive)" />
+            <rect x="3" y="23" width="26" height="5" fill="var(--c-ink)" />
+          </svg>
+        </span>
+        <span class="brand-name">Vellum</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#capture">Capture</a></li>
+        <li><a href="#clusters">Clusters</a></li>
+        <li><a href="#draft">Drafts</a></li>
+        <li><a href="#local">Privacy</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#closing" class="btn btn-outline btn-sm">Log in</a>
+        <a href="#closing" class="btn btn-olive btn-sm cta-primary">Start free &rarr;</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. HERO: 3-Column Sharp Drafting Triptych -->
+    <section id="hero" class="section hero-section" data-section="hero">
+      <div class="container">
+        <div class="hero-top">
+          <span class="mono section-kicker">FIELD-NOTE &amp; RESEARCH ENGINE</span>
+          <h1 class="hero-title">
+            Clip. <span class="olive-text">Connect.</span> Cite.
+          </h1>
+          <p class="hero-lead">
+            Turn messy PDFs, transcripts, and half-finished tabs into calm,
+            source-backed briefs—with every quote pinned to its exact paragraph.
+          </p>
+        </div>
+
+        <!-- 3-Column Interactive Triptych Stage -->
+        <div class="triptych-stage" aria-label="Live research workflow">
+          <!-- Column 1: Clip -->
+          <article class="trip-card" id="hero-col-clip">
+            <div class="trip-head">
+              <span class="mono trip-num">01 / CLIP</span>
+              <span class="mono trip-badge">PDF &bull; 38 pp</span>
+            </div>
+            <h2 class="trip-title">Urban Heat Report</h2>
+            <p class="trip-body">
+              “Tree canopy expansion lowered peak afternoon street temperatures
+              by <mark id="hero-mark-1">4.2°C</mark> across dense blocks.”
+            </p>
+            <div class="trip-meta mono">
+              <span>p. 14 &bull; Sec 3.2</span>
+              <span>Saved 2m ago</span>
+            </div>
+          </article>
+
+          <!-- Column 2: Connect -->
+          <article class="trip-card trip-card-center" id="hero-col-connect">
+            <div class="trip-head">
+              <span class="mono trip-num">02 / CONNECT</span>
+              <span class="mono trip-badge badge-warm" id="hero-match-count">0 links</span>
+            </div>
+            <h2 class="trip-title">Cross-source note</h2>
+            <div class="note-lines">
+              <div class="note-line" id="hero-line-1">
+                <span class="mono">→</span> Matches <strong>Kyoto Transit Study</strong>
+              </div>
+              <div class="note-line" id="hero-line-2">
+                <span class="mono">→</span> Supports <strong>Shaded Corridor Memo</strong>
+              </div>
+              <div class="note-line" id="hero-line-3">
+                <span class="mono">!</span> Differs from <strong>2019 Baseline (2.8°C)</strong>
+              </div>
+            </div>
+          </article>
+
+          <!-- Column 3: Cite -->
+          <article class="trip-card" id="hero-col-cite">
+            <div class="trip-head">
+              <span class="mono trip-num">03 / CITE</span>
+              <span class="mono trip-badge badge-olive" id="hero-cite-state">READY</span>
+            </div>
+            <h2 class="trip-title">Executive Brief</h2>
+            <div class="cite-rows">
+              <div class="cite-row" id="hero-cite-1">
+                <span>Claim</span>
+                <strong class="mono tabular" data-fill="-4.2°C peak">—</strong>
+              </div>
+              <div class="cite-row" id="hero-cite-2">
+                <span>Sources</span>
+                <strong class="mono tabular" data-fill="3 verified">—</strong>
+              </div>
+              <div class="cite-row" id="hero-cite-3">
+                <span>Format</span>
+                <strong class="mono" data-fill="Markdown + Bib">—</strong>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#closing" class="btn btn-olive btn-lg cta-primary">Open free workspace &rarr;</a>
+          <a href="#capture" class="btn btn-outline btn-lg">See how it reads</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CAPTURE: Warm Sand Frame -->
+    <section id="capture" class="section" data-section="capture">
+      <div class="container">
+        <div class="section-intro-center">
+          <span class="mono section-tag">01 / SMART CAPTURE</span>
+          <h2>The quietest reader<br /><span class="olive-text">you’ve ever used.</span></h2>
+          <p>
+            Drop in articles, voice notes, or dense PDFs. Nib scans every line,
+            flags contradictions against your archive, and pulls clean citations.
+          </p>
+        </div>
+
+        <div class="warm-frame warm-sand" id="capture-frame">
+          <div class="capture-grid">
+            <div class="sharp-sheet" id="cap-source-sheet">
+              <div class="sheet-bar">
+                <span class="mono">SOURCE &bull; FIELD_INTERVIEW_07.MD</span>
+                <span class="mono sheet-tag">RAW</span>
+              </div>
+              <div class="sheet-body">
+                <div class="quote-item" id="cap-q1">
+                  <span class="mono quote-id">[Q1]</span>
+                  <p>“Most architects print their notes before a client review because tabs blur together.”</p>
+                </div>
+                <div class="quote-item is-contradiction" id="cap-q2">
+                  <span class="mono quote-id alert-text">[!]</span>
+                  <p>“Earlier survey said 71% prefer mobile reading—contradicts live interview data.”</p>
+                </div>
+                <div class="quote-item" id="cap-q3">
+                  <span class="mono quote-id">[Q3]</span>
+                  <p>“Inline page numbers save roughly 20 minutes per synthesis memo.”</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="sharp-sheet" id="cap-out-sheet">
+              <div class="sheet-bar">
+                <span class="mono">DIGEST &bull; AUTO-COMPILED</span>
+                <span class="mono sheet-tag tag-olive" id="cap-status">VERIFIED</span>
+              </div>
+              <div class="sheet-body">
+                <p class="digest-lead">Three key findings extracted with paragraph anchors:</p>
+                <ul class="digest-list mono">
+                  <li><span>01</span> Print-clarity layout reduces review friction.</li>
+                  <li><span>02</span> Flagged conflict with Q2 survey dataset.</li>
+                  <li><span>03</span> Est. +20 min saved per memo draft.</li>
+                </ul>
+                <a href="#closing" class="btn btn-olive btn-sm cta-primary" id="capture-cta">Pin to brief &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Metric Break #1 -->
+    <section class="metric-break" aria-label="Performance highlight">
+      <div class="container metric-inner">
+        <span class="metric-num tabular">1.2 s</span>
+        <span class="metric-label mono">to parse, link &amp; cite<br />a 40-page PDF</span>
+      </div>
+    </section>
+
+    <!-- 3. CLUSTERS: Warm Parchment Split -->
+    <section id="clusters" class="section" data-section="clusters">
+      <div class="container">
+        <div class="warm-frame warm-sage" id="cluster-frame">
+          <div class="split-2">
+            <div class="split-copy">
+              <span class="mono section-tag">02 / CONNECTED CLUSTERS</span>
+              <h2>Your reading turns into a<br /><span class="olive-text">living index.</span></h2>
+              <p>
+                Forget brittle folders. Every quote automatically files itself into
+                living topic clusters so older research resurfaces right when you need it.
+              </p>
+              <a href="#draft" class="btn btn-outline">Inspect draft mode &rarr;</a>
+            </div>
+
+            <div class="cluster-stack">
+              <article class="cluster-row" id="cl-1">
+                <div>
+                  <h3>Material Sustainability</h3>
+                  <span class="mono meta">14 sources &bull; 38 quotes</span>
+                </div>
+                <span class="mono tabular count-box">94%</span>
+              </article>
+              <article class="cluster-row is-active-cluster" id="cl-2">
+                <div>
+                  <h3>Passive Cooling &amp; Shade</h3>
+                  <span class="mono meta">22 sources &bull; 61 quotes</span>
+                </div>
+                <span class="mono tabular count-box is-olive">98%</span>
+              </article>
+              <article class="cluster-row" id="cl-3">
+                <div>
+                  <h3>Zoning &amp; Walkability</h3>
+                  <span class="mono meta">9 sources &bull; 19 quotes</span>
+                </div>
+                <span class="mono tabular count-box">87%</span>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Metric Break #2 -->
+    <section class="metric-break" aria-label="Citation accuracy highlight">
+      <div class="container metric-inner">
+        <span class="metric-num tabular">100%</span>
+        <span class="metric-label mono">claims pinned to their<br />original paragraph</span>
+      </div>
+    </section>
+
+    <!-- 4. DRAFT SYNTHESIZER: Before / After -->
+    <section id="draft" class="section" data-section="draft">
+      <div class="container">
+        <div class="section-intro-center">
+          <span class="mono section-tag">03 / BEFORE &amp; AFTER</span>
+          <h2>Your raw notes. <span class="olive-text">Sharper drafts.</span></h2>
+          <p>
+            Turn rushed highlights into publish-ready writing without losing your voice
+            or inventing a single footnote.
+          </p>
+        </div>
+
+        <div class="compare-grid" id="draft-compare">
+          <article class="compare-card" id="draft-before">
+            <div class="sheet-bar">
+              <span class="mono">RAW DUMP</span>
+              <span class="mono sheet-tag tag-clay">BEFORE</span>
+            </div>
+            <div class="sheet-body">
+              <p class="compare-text">
+                “maybe mention trees cool down streets by like 4 degrees? check that pdf
+                from Tuesday again, also compare with the older 2019 note that had a
+                smaller number…”
+              </p>
+            </div>
+          </article>
+
+          <article class="compare-card compare-after" id="draft-after">
+            <div class="sheet-bar">
+              <span class="mono">CITED BRIEF</span>
+              <span class="mono sheet-tag tag-olive">AFTER</span>
+            </div>
+            <div class="sheet-body">
+              <p class="compare-text">
+                “Expanded canopy cover reduced peak street temperatures by
+                <strong>4.2°C</strong> <span class="cite-chip mono">[p.14]</span>,
+                outperforming the 2019 baseline of 2.8°C
+                <span class="cite-chip mono">[p.06]</span>.”
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LOCAL-FIRST PRIVACY: 4 Sharp Tiles -->
+    <section id="local" class="section" data-section="local">
+      <div class="container">
+        <div class="section-intro-center">
+          <span class="mono section-tag">04 / PRIVACY</span>
+          <h2>Your archive stays <span class="olive-text">yours.</span></h2>
+        </div>
+
+        <div class="tile-grid-4">
+          <article class="sharp-tile" id="priv-tile-1">
+            <span class="mono tile-idx">01</span>
+            <h3>Local-first vault</h3>
+            <p>Notes live as plain files on your disk first—readable with or without Vellum.</p>
+          </article>
+          <article class="sharp-tile" id="priv-tile-2">
+            <span class="mono tile-idx">02</span>
+            <h3>Zero model training</h3>
+            <p>Private manuscripts and client briefs are never retained or used to train weights.</p>
+          </article>
+          <article class="sharp-tile" id="priv-tile-3">
+            <span class="mono tile-idx">03</span>
+            <h3>Plain Markdown</h3>
+            <p>Standard <code>.md</code> and BibTeX exports with zero proprietary lock-in.</p>
+          </article>
+          <article class="sharp-tile" id="priv-tile-4">
+            <span class="mono tile-idx">04</span>
+            <h3>Instant purge</h3>
+            <p>Delete any source, cluster, or index cache in one click with a cryptographic wipe.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FAQ: Clean Sharp Accordion -->
+    <section id="faq" class="section" data-section="faq">
+      <div class="container faq-container">
+        <div class="section-intro-center" id="faq-anchor">
+          <span class="mono section-tag">05 / FAQ</span>
+          <h2>Frequently asked questions.</h2>
+          <p>Everything researchers, writers, and design teams ask before moving their archive.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How is the warm-olive mascot built?</summary>
+            <p>It is a single inline <code>&lt;svg&gt;</code> animated at 60fps via a custom <code>requestAnimationFrame</code> loop, cached <code>data-r</code> attribute diff-patching, and rounded-polygon vertex morphing—zero Rive, Lottie, Canvas, or WebGL.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Why sharp edges instead of rounded cards?</summary>
+            <p>The entire interface is modeled on architectural drafting paper and print proofs: hairline <code>1px</code> olive-slate borders, <code>0px</code> sharp corners, warm paper grounds, and tabular monospace metadata.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does Nib respond to both mouse movement and scrolling?</summary>
+            <p>Yes. Moving your pointer directs Nib’s eyes for 1.6 seconds and highlights the 24px warm grid cell beneath your cursor. Scrolling up or down triggers velocity squash/stretch and hops Nib into each section’s unique activity.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I preview every morph shape manually?</summary>
+            <p>Click the compact pill in the bottom-left corner to open the live telemetry HUD and test <code>Logo</code>, <code>Lens</code>, <code>Pen</code>, <code>Tick</code>, <code>Bang</code>, <code>Bars</code>, <code>Page</code>, and <code>Shield</code> directly.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CLOSING CTA -->
+    <section id="closing" class="section closing-section" data-section="closing">
+      <div class="container closing-inner">
+        <span class="mono section-tag">CALM, CITED, YOURS</span>
+        <h2 class="closing-title">
+          Stop losing good ideas<br />
+          <span class="olive-text">in open tabs.</span>
+        </h2>
+        <p class="closing-sub">Nib is ready to organize your desk.</p>
+        <div class="closing-actions">
+          <a href="#hero" class="btn btn-olive btn-lg cta-primary" id="closing-cta">
+            Open Vellum &rarr;
+          </a>
+          <a href="#capture" class="btn btn-outline btn-lg">Replay tour</a>
+        </div>
+        <p class="closing-note mono">Free local vault &bull; No credit card needed</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="mono">VELLUM &bull; WARM OLIVE EDITORIAL WORKSPACE</span>
+      <span class="mono">Sharp grid &bull; Pure HTML / CSS / SVG / rAF</span>
+    </div>
+  </footer>
+
+  <!-- Full-page SVG Mascot Layer ("Nib") -->
+  <div id="nib-layer" class="nib-layer" aria-hidden="true">
+    <span class="nib-dust"></span>
+    <span class="nib-dust"></span>
+    <span class="nib-dust"></span>
+    <span class="nib-dust"></span>
+    <span class="nib-dust"></span>
+    <span class="nib-dust"></span>
+
+    <div id="nib-sprite" class="nib-sprite" title="Click Nib!">
+      <svg id="nib-svg" width="220" height="220" viewBox="0 0 200 200" overflow="visible">
+        <g data-r="root">
+          <g data-r="capFly">
+            <g data-r="cap">
+              <path data-r="capShape" fill="var(--c-ink)" />
+            </g>
+          </g>
+          <g data-r="body">
+            <path data-r="bodyShape" fill="var(--c-olive)" />
+            <g data-r="face">
+              <g data-r="eyes">
+                <circle data-r="whiteL" cx="76" cy="96" r="10.5" fill="#FCFBF7" />
+                <circle data-r="pupilL" cx="78" cy="96" r="5" fill="var(--c-ink)" />
+                <circle data-r="glintL" cx="80" cy="93.5" r="2" fill="#FCFBF7" />
+                <circle data-r="whiteR" cx="110" cy="96" r="10.5" fill="#FCFBF7" />
+                <circle data-r="pupilR" cx="112" cy="96" r="5" fill="var(--c-ink)" />
+                <circle data-r="glintR" cx="114" cy="93.5" r="2" fill="#FCFBF7" />
+                <path data-r="lidL" d="" fill="var(--c-olive)" />
+                <path data-r="lidR" d="" fill="var(--c-olive)" />
+              </g>
+              <ellipse data-r="cheekL" cx="63" cy="110" rx="6.5" ry="3.4" fill="#E8C79B" opacity="0.7" />
+              <ellipse data-r="cheekR" cx="123" cy="110" rx="6.5" ry="3.4" fill="#E8C79B" opacity="0.7" />
+              <path data-r="mouth" d="M86 112 Q93 118 100 112" fill="none" stroke="var(--c-ink)" stroke-width="3" stroke-linecap="round" />
+            </g>
+          </g>
+          <g data-r="boardFly">
+            <path data-r="boardShape" fill="var(--c-ink)" />
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <div id="nib-words" class="nib-words" aria-hidden="true"></div>
+  </div>
+
+  <!-- Compact Telemetry HUD -->
+  <aside class="inspector-hud" aria-label="Mascot live telemetry">
+    <button type="button" id="hud-toggle" class="hud-toggle mono" aria-expanded="false">
+      <span class="hud-dot"></span>
+      <span id="hud-mini">hero &bull; default</span>
+    </button>
+    <div id="hud-panel" class="hud-panel" hidden>
+      <div class="hud-row mono"><span>Section</span><strong id="hud-section">hero</strong></div>
+      <div class="hud-row mono"><span>Morph</span><strong id="hud-morph">default</strong></div>
+      <div class="hud-row mono"><span>Action</span><strong id="hud-action">read</strong></div>
+      <div class="hud-row mono"><span>Scroll vel</span><strong id="hud-vel" class="tabular">0 px/s</strong></div>
+      <div class="hud-row mono"><span>Cursor eye</span><strong id="hud-eye">auto</strong></div>
+      <div class="hud-morph-grid" aria-label="Preview morph shapes">
+        <button type="button" data-morph="auto" class="chip is-active">Auto</button>
+        <button type="button" data-morph="default" class="chip">Logo</button>
+        <button type="button" data-morph="lens" class="chip">Lens</button>
+        <button type="button" data-morph="pen" class="chip">Pen</button>
+        <button type="button" data-morph="tick" class="chip">Tick</button>
+        <button type="button" data-morph="bang" class="chip">Bang</button>
+        <button type="button" data-morph="bars" class="chip">Bars</button>
+        <button type="button" data-morph="page" class="chip">Page</button>
+        <button type="button" data-morph="shield" class="chip">Shield</button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="mascot.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
